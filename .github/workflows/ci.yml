@@ -20,7 +20,8 @@ jobs:
 
   test:
     name: Test (Python ${{ matrix.python-version }})
-    runs-on: ubuntu-latest
+    # 3.9 is not built for the Ubuntu 26.04 image behind ubuntu-latest (setup-python fails there since December 2026)
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
